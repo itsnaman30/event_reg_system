@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: event-attendance-system
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        fromGroup: web
+    healthCheckPath: /api/stats
